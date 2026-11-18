@@ -1,0 +1,80 @@
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line-faint);
+  border-bottom: 1px solid var(--line-faint);
+  background: linear-gradient(90deg, rgba(10, 17, 29, 0.6), rgba(17, 27, 45, 0.5), rgba(10, 17, 29, 0.6));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0.7rem 0;
+  user-select: none;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 46s linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__strip {
+  display: flex;
+  flex: none;
+}
+
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.9rem;
+  padding-right: 1.9rem;
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--t-3);
+  white-space: nowrap;
+}
+
+.ticker__star {
+  color: var(--c-red);
+  opacity: 0.85;
+  font-size: 0.6rem;
+  letter-spacing: 0;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  pointer-events: none;
+}
+
+.ticker__fade--l {
+  left: 0;
+  background: linear-gradient(90deg, var(--c-night), transparent);
+}
+
+.ticker__fade--r {
+  right: 0;
+  background: linear-gradient(270deg, var(--c-night), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
+}

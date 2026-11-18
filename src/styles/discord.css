@@ -1,0 +1,596 @@
+/* ==========================================================================
+   Discord presence
+   ========================================================================== */
+
+.discord__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.6rem, 4.5vw, 3.5rem);
+  align-items: center;
+}
+
+.discord__col-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.discord__lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--t-1);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  max-width: 38ch;
+}
+
+.discord__lead-dim {
+  color: var(--t-3);
+}
+
+.discord__points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.discord__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--t-3);
+}
+
+.discord__point-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-ice-dim);
+  box-shadow: 0 0 8px rgba(169, 226, 255, 0.5);
+  flex: none;
+}
+
+.discord__links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.3rem;
+}
+
+.discord__id {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(12, 20, 33, 0.55);
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: var(--t-3);
+  transition: border-color var(--d-fast) var(--e-out), color var(--d-fast) var(--e-out),
+    background var(--d-fast) var(--e-out);
+}
+
+.discord__id:hover {
+  border-color: rgba(169, 226, 255, 0.28);
+  color: var(--t-1);
+  background: rgba(169, 226, 255, 0.06);
+}
+
+.discord__id.is-copied {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #4ade80;
+}
+
+.discord__id-label {
+  letter-spacing: 0.14em;
+  color: var(--t-4);
+}
+
+.discord__id-value {
+  color: inherit;
+  letter-spacing: 0.02em;
+}
+
+.discord__id-tip {
+  position: absolute;
+  right: 0;
+  top: -1.6rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(10, 18, 30, 0.95);
+  border: 1px solid var(--line);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: var(--t-3);
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity var(--d-fast) var(--e-out), transform var(--d-fast) var(--e-out);
+}
+
+.discord__id:hover .discord__id-tip {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Presence card ------------------------------------------------------- */
+
+.presence {
+  position: relative;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(23, 35, 56, 0.72), rgba(9, 15, 26, 0.88));
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    0 40px 100px -60px rgba(0, 0, 0, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.presence__bg {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  opacity: 0.22;
+  filter: blur(60px) saturate(140%);
+  pointer-events: none;
+}
+
+.presence__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.presence--dnd:hover {
+  border-color: rgba(224, 74, 95, 0.28);
+}
+
+.presence__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.35rem 1.4rem 1.1rem;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.presence__avatar-wrap {
+  position: relative;
+  flex: none;
+}
+
+.presence__avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #0b1424;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 30px -14px rgba(0, 0, 0, 0.9);
+  transition: transform var(--d-mid) var(--e-out);
+}
+
+.presence:hover .presence__avatar {
+  transform: scale(1.03);
+}
+
+.presence__avatar--ph {
+  background: linear-gradient(140deg, #14203a, #0a1322);
+}
+
+.presence__status {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 3px solid #0b1322;
+}
+
+.presence__status--online,
+.presence__status--dnd {
+  animation: status-breathe 3s var(--e-in-out) infinite;
+}
+
+@keyframes status-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.presence__ident {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.presence__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font-family: var(--f-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--t-1);
+}
+
+.presence__tag {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--t-4);
+}
+
+.presence__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-3);
+  white-space: nowrap;
+}
+
+.presence__state-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.presence__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-left: 0.3rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--line);
+  color: var(--c-ice);
+  letter-spacing: 0.16em;
+}
+
+.presence__live i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-ice);
+  box-shadow: 0 0 8px var(--c-ice);
+  animation: blink 2.2s var(--e-in-out) infinite;
+}
+
+.presence__glyph {
+  color: rgba(169, 226, 255, 0.28);
+  flex: none;
+}
+
+.presence__body {
+  padding: 1.1rem 1.4rem;
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+}
+
+.presence__empty {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--t-3);
+  line-height: 1.6;
+}
+
+.presence__empty a {
+  color: var(--c-ice);
+  border-bottom: 1px solid rgba(169, 226, 255, 0.3);
+}
+
+.presence__empty--calm {
+  color: var(--t-4);
+  font-style: italic;
+}
+
+.presence__snow {
+  font-size: 1.1rem;
+  color: var(--c-ice-dim);
+  animation: slow-spin 18s linear infinite;
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.presence__loader {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(169, 226, 255, 0.2);
+  border-top-color: var(--c-ice);
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Spotify / activity -------------------------------------------------- */
+
+.spotify,
+.activity {
+  display: flex;
+  gap: 0.95rem;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.spotify__art,
+.activity__art {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 14px 30px -16px rgba(0, 0, 0, 0.95);
+}
+
+.activity__art--ph {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, rgba(169, 226, 255, 0.12), rgba(169, 226, 255, 0.02));
+  color: var(--c-ice);
+  border: 1px solid var(--line);
+}
+
+.spotify__meta,
+.activity__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.spotify__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--f-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6ee7a8;
+}
+
+.activity .spotify__label {
+  color: var(--c-ice);
+}
+
+.spotify__song {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--t-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify__artist {
+  font-size: 0.72rem;
+  color: var(--t-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+  margin-left: 0.2rem;
+}
+
+.spotify__eq i {
+  width: 2px;
+  background: #6ee7a8;
+  border-radius: 1px;
+  animation: eq 900ms var(--e-in-out) infinite alternate;
+}
+
+.spotify__eq i:nth-child(1) {
+  height: 40%;
+  animation-delay: 0ms;
+}
+.spotify__eq i:nth-child(2) {
+  height: 100%;
+  animation-delay: 180ms;
+}
+.spotify__eq i:nth-child(3) {
+  height: 60%;
+  animation-delay: 340ms;
+}
+.spotify__eq i:nth-child(4) {
+  height: 85%;
+  animation-delay: 90ms;
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.spotify__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.spotify__time {
+  font-family: var(--f-mono);
+  font-size: 0.54rem;
+  color: var(--t-4);
+  min-width: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.spotify__bar {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: visible;
+}
+
+.spotify__bar > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #43c98a, #6ee7a8);
+  transition: width 900ms linear;
+}
+
+.spotify__knob {
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c8ffe4;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px rgba(110, 231, 168, 0.8);
+}
+
+.activity__time {
+  font-family: var(--f-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: var(--t-4);
+  margin-top: 0.25rem;
+}
+
+/* --- Foot ---------------------------------------------------------------- */
+
+.presence__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.4rem;
+  border-top: 1px solid var(--line-faint);
+  background: rgba(6, 11, 20, 0.35);
+}
+
+.presence__platforms {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.presence__platform {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--t-4);
+  opacity: 0.42;
+  transition: all var(--d-mid) var(--e-out);
+}
+
+.presence__platform.is-on {
+  opacity: 1;
+  color: var(--c-ice);
+  border-color: rgba(169, 226, 255, 0.18);
+  background: rgba(169, 226, 255, 0.07);
+}
+
+.presence__via {
+  font-family: var(--f-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--t-4);
+}
+
+@media (max-width: 940px) {
+  .discord__grid {
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
+  }
+  .discord__col-text {
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .presence__head {
+    padding: 1.1rem 1.1rem 0.9rem;
+    gap: 0.7rem;
+  }
+  .presence__body {
+    padding: 1rem 1.1rem;
+    min-height: 120px;
+  }
+  .presence__foot {
+    padding: 0.6rem 1.1rem;
+  }
+  .presence__glyph {
+    display: none;
+  }
+  .spotify__art,
+  .activity__art {
+    width: 54px;
+    height: 54px;
+  }
+  .discord__links {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .presence__live {
+    display: none;
+  }
+  .presence__state {
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img">
+  <title>Underneath the Tree</title>
+  <defs>
+    <linearGradient id="utt-night" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#061520"/>
+      <stop offset="0.45" stop-color="#0a2632"/>
+      <stop offset="1" stop-color="#03080b"/>
+    </linearGradient>
+    <radialGradient id="utt-halo" cx="0.5" cy="0.44" r="0.55">
+      <stop offset="0" stop-color="#ffcf7a" stop-opacity="0.6"/>
+      <stop offset="0.45" stop-color="#f0b95c" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#f0b95c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="utt-t1" x1="0.25" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#4aa87a"/>
+      <stop offset="1" stop-color="#1d6d4a"/>
+    </linearGradient>
+    <linearGradient id="utt-t2" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3d9a6d"/>
+      <stop offset="1" stop-color="#175f40"/>
+    </linearGradient>
+    <linearGradient id="utt-t3" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#327f5b"/>
+      <stop offset="0.6" stop-color="#144f36"/>
+      <stop offset="1" stop-color="#0a3122"/>
+    </linearGradient>
+    <linearGradient id="utt-star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e2"/>
+      <stop offset="0.5" stop-color="#ffd479"/>
+      <stop offset="1" stop-color="#e8a13c"/>
+    </linearGradient>
+    <radialGradient id="utt-red" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ff9aa3"/>
+      <stop offset="0.5" stop-color="#d8324a"/>
+      <stop offset="1" stop-color="#79101f"/>
+    </radialGradient>
+    <radialGradient id="utt-gold" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fff4cd"/>
+      <stop offset="0.5" stop-color="#f0b95c"/>
+      <stop offset="1" stop-color="#8f5a12"/>
+    </radialGradient>
+    <radialGradient id="utt-ground" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9ecff" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#cfe6fb" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#cfe6fb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="utt-pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd479" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ffd479" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="utt-vig" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+    <filter id="utt-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="utt-glow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#utt-night)"/>
+  <rect width="400" height="400" fill="url(#utt-halo)"/>
+  <ellipse cx="200" cy="330" rx="150" ry="70" fill="url(#utt-pool)"/>
+
+  <!-- star glow behind the tip -->
+  <circle cx="200" cy="100" r="34" fill="#ffd479" opacity="0.4" filter="url(#utt-glow)"/>
+
+  <!-- trunk -->
+  <rect x="189" y="300" width="22" height="34" rx="2" fill="#432914"/>
+  <rect x="189" y="300" width="22" height="34" rx="2" fill="none" stroke="#6b4527" stroke-opacity="0.7"/>
+
+  <!-- tree: three distinct tiers, bottom first -->
+  <g stroke-linejoin="round">
+    <path d="M200 214 L112 314 L288 314 Z" fill="url(#utt-t3)"/>
+    <path d="M112 314 H288" stroke="#0a3122" stroke-width="3" stroke-linecap="round"/>
+    <path d="M200 164 L134 262 L266 262 Z" fill="url(#utt-t2)"/>
+    <path d="M134 262 H266" stroke="#13412d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M200 116 L156 204 L244 204 Z" fill="url(#utt-t1)"/>
+  </g>
+  <!-- snow catching the upper branch edges -->
+  <g stroke="#e8f7ff" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M200 118 L160 202"/>
+    <path d="M200 166 L138 260"/>
+    <path d="M200 216 L116 312"/>
+  </g>
+
+  <!-- garland lights -->
+  <g filter="url(#utt-soft)">
+    <circle cx="148" cy="298" r="3.6" fill="#ffd479" opacity="0.95"/>
+    <circle cx="200" cy="302" r="3.6" fill="#ff6b76" opacity="0.95"/>
+    <circle cx="252" cy="298" r="3.6" fill="#ffd479" opacity="0.95"/>
+    <circle cx="166" cy="248" r="3.2" fill="#ff6b76" opacity="0.9"/>
+    <circle cx="200" cy="244" r="3.2" fill="#ffe6a8" opacity="0.95"/>
+    <circle cx="234" cy="248" r="3.2" fill="#ff6b76" opacity="0.9"/>
+    <circle cx="180" cy="192" r="2.8" fill="#ffd479" opacity="0.9"/>
+    <circle cx="220" cy="192" r="2.8" fill="#ffe6a8" opacity="0.9"/>
+  </g>
+
+  <!-- baubles -->
+  <g>
+    <circle cx="152" cy="286" r="7.5" fill="url(#utt-red)"/>
+    <circle cx="250" cy="284" r="7" fill="url(#utt-gold)"/>
+    <circle cx="176" cy="226" r="6.5" fill="url(#utt-gold)"/>
+    <circle cx="230" cy="230" r="7" fill="url(#utt-red)"/>
+    <circle cx="196" cy="170" r="6" fill="url(#utt-gold)"/>
+    <circle cx="149" cy="285" r="2.2" fill="#fff" opacity="0.65"/>
+    <circle cx="247" cy="283" r="2.1" fill="#fff" opacity="0.6"/>
+    <circle cx="227" cy="229" r="2.1" fill="#fff" opacity="0.55"/>
+    <circle cx="174" cy="225" r="2" fill="#fff" opacity="0.5"/>
+  </g>
+
+  <!-- star -->
+  <g transform="translate(200 100)">
+    <path d="M0 -19 L4.65 -6.4 L18.07 -5.87 L7.53 2.45 L11.17 15.37 L0 7.92 L-11.17 15.37 L-7.53 2.45 L-18.07 -5.87 L-4.65 -6.4 Z"
+          fill="url(#utt-star)" stroke="#fff8e2" stroke-width="1" stroke-opacity="0.75"/>
+  </g>
+
+  <!-- snow ground, bright enough to read as snow -->
+  <ellipse cx="200" cy="352" rx="205" ry="46" fill="url(#utt-ground)"/>
+  <ellipse cx="200" cy="366" rx="150" ry="26" fill="#eaf6ff" opacity="0.12"/>
+
+  <!-- presents, sitting on the drift -->
+  <g>
+    <rect x="106" y="318" width="54" height="42" rx="3" fill="#8f2033"/>
+    <rect x="106" y="318" width="54" height="42" rx="3" fill="none" stroke="#d4576b" stroke-opacity="0.65"/>
+    <rect x="128" y="318" width="11" height="42" fill="#f0b95c" opacity="0.92"/>
+    <rect x="120" y="318" width="27" height="8" rx="2" fill="#f7d79a" opacity="0.85"/>
+    <rect x="240" y="326" width="46" height="34" rx="3" fill="#1c5c46"/>
+    <rect x="240" y="326" width="46" height="34" rx="3" fill="none" stroke="#4aa87a" stroke-opacity="0.65"/>
+    <rect x="259" y="326" width="9" height="34" fill="#f0b95c" opacity="0.88"/>
+    <rect x="252" y="326" width="23" height="7" rx="2" fill="#f7d79a" opacity="0.8"/>
+  </g>
+
+  <!-- bold snowflakes -->
+  <g fill="#eef8ff">
+    <circle cx="52" cy="72" r="2.8" opacity="0.8"/>
+    <circle cx="104" cy="38" r="1.9" opacity="0.5"/>
+    <circle cx="150" cy="84" r="2.2" opacity="0.62"/>
+    <circle cx="332" cy="58" r="2.9" opacity="0.82"/>
+    <circle cx="368" cy="126" r="2" opacity="0.52"/>
+    <circle cx="300" cy="118" r="1.7" opacity="0.45"/>
+    <circle cx="40" cy="184" r="2.3" opacity="0.55"/>
+    <circle cx="362" cy="236" r="2.5" opacity="0.6"/>
+    <circle cx="26" cy="296" r="2" opacity="0.45"/>
+    <circle cx="86" cy="246" r="1.6" opacity="0.4"/>
+    <circle cx="330" cy="318" r="2.1" opacity="0.5"/>
+    <circle cx="262" cy="350" r="1.7" opacity="0.4"/>
+    <circle cx="132" cy="356" r="1.6" opacity="0.38"/>
+    <circle cx="376" cy="178" r="1.5" opacity="0.35"/>
+    <circle cx="18" cy="350" r="1.8" opacity="0.4"/>
+    <circle cx="96" cy="130" r="1.5" opacity="0.35"/>
+    <circle cx="352" cy="290" r="1.6" opacity="0.36"/>
+  </g>
+
+  <circle cx="200" cy="200" r="178" fill="none" stroke="#f0b95c" stroke-opacity="0.3" stroke-width="1.4"/>
+  <rect width="400" height="400" fill="url(#utt-vig)"/>
+</svg>
