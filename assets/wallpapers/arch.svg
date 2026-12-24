@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.48" r="0.55">
+      <stop offset="0" stop-color="#cba6f7" stop-opacity="0.35"/>
+      <stop offset="0.45" stop-color="#89b4fa" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#11111b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4befe"/>
+      <stop offset="0.5" stop-color="#89b4fa"/>
+      <stop offset="1" stop-color="#cba6f7"/>
+    </linearGradient>
+    <filter id="logoGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#cdd6f4" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.5" stop-color="#07070d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#07070d" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#11111b"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <circle cx="960" cy="520" r="820" fill="url(#glow)"/>
+
+  <!-- concentric rings -->
+  <g fill="none" stroke="#cdd6f4" stroke-opacity="0.07">
+    <circle cx="960" cy="540" r="330"/>
+    <circle cx="960" cy="540" r="420"/>
+    <circle cx="960" cy="540" r="520"/>
+  </g>
+  <g fill="none" stroke="#cba6f7" stroke-opacity="0.25" stroke-dasharray="2 14" stroke-linecap="round">
+    <circle cx="960" cy="540" r="470"/>
+  </g>
+
+  <!-- Arch mark -->
+  <g filter="url(#logoGlow)" transform="translate(680 190) scale(23.5)">
+    <path fill="url(#logo)" d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554c-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.6 6.6 0 0 1-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973c1.426.12 2.534 2.096 2.478 4.409a6.5 6.5 0 0 1-.146 1.243c2.58.505 5.352 1.787 8.914 3.844c-.702-1.293-1.33-2.459-1.929-3.57c-.943-.73-1.926-1.682-3.933-2.713c1.38.359 2.367.772 3.137 1.234c-6.09-11.334-6.582-12.84-8.67-17.74z"/>
+  </g>
+
+  <!-- tiny caption -->
+  <text x="960" y="1004" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="19" letter-spacing="9" fill="#6c7086" opacity="0.85">ARCH LINUX · HYPRLAND · WAYLAND</text>
+
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

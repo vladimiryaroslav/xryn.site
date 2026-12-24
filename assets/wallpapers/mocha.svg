@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="blurA" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="130"/>
+    </filter>
+    <filter id="blurB" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181825"/>
+      <stop offset="0.5" stop-color="#1e1e2e"/>
+      <stop offset="1" stop-color="#11111b"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#0b0b14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b0b14" stop-opacity="0.6"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <g filter="url(#blurA)">
+    <ellipse cx="330" cy="180" rx="540" ry="400" fill="#cba6f7" opacity="0.58"/>
+    <ellipse cx="1650" cy="170" rx="500" ry="360" fill="#89b4fa" opacity="0.52"/>
+    <ellipse cx="1520" cy="920" rx="560" ry="380" fill="#f5c2e7" opacity="0.44"/>
+    <ellipse cx="240" cy="960" rx="520" ry="360" fill="#94e2d5" opacity="0.34"/>
+    <ellipse cx="960" cy="560" rx="460" ry="320" fill="#fab387" opacity="0.26"/>
+    <ellipse cx="880" cy="180" rx="360" ry="250" fill="#89dceb" opacity="0.22"/>
+  </g>
+
+  <g filter="url(#blurB)" opacity="0.5">
+    <ellipse cx="600" cy="700" rx="260" ry="180" fill="#b4befe"/>
+    <ellipse cx="1380" cy="380" rx="280" ry="200" fill="#f38ba8" opacity="0.6"/>
+  </g>
+
+  <!-- subtle grain lines / glass streak -->
+  <g opacity="0.05" fill="#ffffff">
+    <polygon points="0,0 420,0 100,1080 0,1080"/>
+    <polygon points="700,0 860,0 540,1080 380,1080"/>
+    <polygon points="1420,0 1560,0 1240,1080 1100,1080"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

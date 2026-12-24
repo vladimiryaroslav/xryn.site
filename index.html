@@ -1,64 +1,324 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#070b14" />
-    <meta name="color-scheme" content="dark" />
+<html lang="en" data-wallpaper="dusk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>xryn.site — ub57@arch</title>
+  <meta name="description" content="xryn.site — Vlad (Xryn / ub57), developer & digital creator. Co-Owner at SOAX Labs. Native C++17, Python, TypeScript. An Arch Linux + Hyprland desktop, in a browser tab." />
+  <meta name="theme-color" content="#11111b" />
+  <meta property="og:title" content="xryn.site — ub57@arch" />
+  <meta property="og:description" content="An Arch Linux + Hyprland desktop, in a browser tab." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" as="image" href="assets/wallpapers/dusk.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
 
-    <title>Vladimir — Xryn · Developer &amp; Digital Creator</title>
-    <meta
-      name="description"
-      content="Vladimir (Xryn) — developer and digital creator from Russia. Projects, experiments with old hardware, and a small corner of the internet with snow on it."
-    />
-    <meta name="author" content="Vladimir Yaroslav" />
-    <link rel="canonical" href="https://xryn.site/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="xryn.site" />
-    <meta property="og:title" content="Vladimir — Xryn · Developer & Digital Creator" />
-    <meta
-      property="og:description"
-      content="Building things, experimenting with technology, and turning ideas into reality."
-    />
-    <meta property="og:url" content="https://xryn.site/" />
-    <meta property="og:image" content="https://xryn.site/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vladimir — Xryn. Developer and digital creator." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Vladimir — Xryn" />
-    <meta name="twitter:image" content="https://xryn.site/og.png" />
-    <meta
-      name="twitter:description"
-      content="Building things, experimenting with technology, and turning ideas into reality."
-    />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cg stroke='%23a9e2ff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M16 6v20M7.3 11l17.4 10M24.7 11L7.3 21'/%3E%3Cpath d='M16 9.5l-2.2-2M16 9.5l2.2-2M16 22.5l-2.2 2M16 22.5l2.2 2'/%3E%3C/g%3E%3C/svg%3E"
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://api.lanyard.rest" crossorigin />
-    <link rel="dns-prefetch" href="https://cdn.discordapp.com" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>
-      <div style="padding: 3rem; font-family: system-ui, sans-serif; color: #e6eefc; background: #070b14; min-height: 100vh">
-        <h1 style="font-size: 2rem; margin: 0 0 1rem">Vladimir — Xryn</h1>
-        <p style="color: #8b9bb4">
-          This site is built with React and needs JavaScript. You can still find me on
-          <a style="color: #a9e2ff" href="https://github.com/vladimiryaroslav">GitHub</a>.
-        </p>
+  <!-- ───────────────────────── hyprlock-style lockscreen ───────────────────────── -->
+  <div class="lockscreen" id="lockscreen" data-state="locked">
+    <div class="lockscreen-bg" id="lockBg" aria-hidden="true"></div>
+    <div class="lockscreen-shade" aria-hidden="true"></div>
+    <div class="lockscreen-content">
+      <div class="lock-time" id="lockClock">--:--</div>
+      <div class="lock-date" id="lockDate">loading…</div>
+      <div class="lock-avatar">
+        <img id="lockAvatar" src="https://cdn.discordapp.com/avatars/485905924779671573/980f62451854bddfe4f6208fc9a3477d.png?size=256" alt="" width="84" height="84" decoding="async" />
+        <span class="lock-status" id="lockStatusDot" data-status="offline"></span>
       </div>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      <div class="lock-user"><span class="lock-at">@</span><span id="lockUser">ub57</span></div>
+      <form class="lock-form" id="lockForm" autocomplete="off">
+        <span class="lock-prompt-ico" aria-hidden="true">›</span>
+        <input id="lockInput" type="password" placeholder="enter password" autocomplete="off" spellcheck="false" aria-label="password — anything works" />
+        <button type="submit" class="lock-unlock">unlock</button>
+      </form>
+      <div class="lock-hint"><kbd>Enter</kbd> to unlock <span>·</span> Arch Linux <span>·</span> Hyprland <span>·</span> Wayland</div>
+    </div>
+    <div class="lock-foot"><span>xryn.site</span><span>·</span><span>ub57@arch</span></div>
+  </div>
+
+  <!-- ───────────────────────── Hyprland desktop ───────────────────────── -->
+  <div class="desktop" id="desktop" aria-hidden="true" inert>
+    <div class="wallpaper is-on" id="wallA" aria-hidden="true"></div>
+    <div class="wallpaper" id="wallB" aria-hidden="true"></div>
+    <div class="wallpaper-vignette" aria-hidden="true"></div>
+
+    <!-- waybar -->
+    <header class="waybar" id="waybar">
+      <div class="wb-group wb-left">
+        <button class="wb-arch" id="archBtn" type="button" title="rofi launcher — Super+Space" aria-label="Open rofi launcher">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554c-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.6 6.6 0 0 1-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973c1.426.12 2.534 2.096 2.478 4.409a6.5 6.5 0 0 1-.146 1.243c2.58.505 5.352 1.787 8.914 3.844c-.702-1.293-1.33-2.459-1.929-3.57c-.943-.73-1.926-1.682-3.933-2.713c1.38.359 2.367.772 3.137 1.234c-6.09-11.334-6.582-12.84-8.67-17.74z"/></svg>
+        </button>
+        <div class="wb-ws" id="waybarWs" role="tablist" aria-label="workspaces">
+          <button type="button" class="wb-ws-btn is-active" data-ws="1" role="tab" aria-selected="true" title="profile — Super+1">1</button>
+          <button type="button" class="wb-ws-btn" data-ws="2" role="tab" aria-selected="false" title="projects — Super+2">2</button>
+          <button type="button" class="wb-ws-btn" data-ws="3" role="tab" aria-selected="false" title="links — Super+3">3</button>
+          <button type="button" class="wb-ws-btn" data-ws="4" role="tab" aria-selected="false" title="terminal — Super+4">4</button>
+        </div>
+        <div class="wb-left-extra">
+          <span class="wb-sep" aria-hidden="true">|</span>
+          <span class="wb-mod wb-opt" title="CPU usage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+            <span id="wbCpu">0%</span>
+          </span>
+          <span class="wb-sep" aria-hidden="true">|</span>
+          <span class="wb-mod wb-opt" title="Memory usage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10v4"/></svg>
+            <span id="wbMem">0%</span>
+          </span>
+          <span class="wb-sep" aria-hidden="true">|</span>
+          <span class="wb-mod wb-netspeed wb-opt" title="Network traffic (decorative)">
+            <span class="net-down">↓</span> <span id="wbDown">0.0 KB/s</span>
+            <span class="net-up">↑</span> <span id="wbUp">0.0 KB/s</span>
+          </span>
+          <span class="wb-sep" aria-hidden="true">|</span>
+          <span class="wb-mod wb-net" title="wlan0 — connected">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5a11 11 0 0 1 15 0"/><path d="M8 16a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span id="wbNetLabel">wlan0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="wb-center"><span id="wbClock">--:-- / --- --</span></div>
+
+      <div class="wb-group wb-right">
+        <button class="wb-mod wb-discord" id="wbDiscord" type="button" title="Discord presence — click for links">
+          <span class="status-dot" id="wbStatusDot" data-status="offline"></span>
+          <span id="wbDiscordText">Xryn</span>
+        </button>
+        <span class="wb-sep" aria-hidden="true">|</span>
+        <span class="wb-mod wb-battery" id="wbBattery" title="Battery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="16" height="10" rx="2.5"/><path d="M21.5 10.5v3"/><rect id="wbBattFill" x="4.5" y="9" width="10" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg>
+          <span id="wbBattText">AC</span>
+        </span>
+        <span class="wb-sep" aria-hidden="true">|</span>
+        <button class="wb-mod wb-vol" id="wbVol" type="button" title="Audio — click to mute/unmute" aria-label="Toggle mute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wbVolWave1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path id="wbVolWave2" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <span id="wbVolText">62%</span>
+        </button>
+        <span class="wb-sep" aria-hidden="true">|</span>
+        <button class="wb-power" id="powerBtn" type="button" title="Power menu — Super+P" aria-label="Open power menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- workspaces -->
+    <main class="workspaces" id="workspaces">
+
+      <!-- workspace 1 · profile -->
+      <section class="workspace is-active" data-ws="1" aria-label="profile">
+        <div class="win win-term win-fastfetch is-focused" data-win tabindex="-1">
+          <div class="term-body">
+            <div class="term-prompt-line">
+              <span class="t-user">ub57</span><span class="t-punct">@</span><span class="t-host">arch</span>
+              <span class="t-sep">:</span><span class="t-path">~</span>
+              <span class="t-time" data-clock-short>--:--</span>
+              <span class="t-chev">❯❯</span>
+              <span class="t-cmd">fastfetch</span>
+            </div>
+            <div class="fastfetch">
+              <pre class="ff-logo" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣀⡴⢧⣀⠀⠀⣀⣠⠤⠤⠤⠤⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠘⠏⢀⡴⠊⠁⠀⠀⠀⠀⠀⠀⠈⠙⠦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⢶⣶⣒⣶⠦⣤⣀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣰⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣟⠲⡌⠙⢦⠈⢧⠀
+⠀⠀⠀⣠⢴⡾⢟⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⡴⢃⡠⠋⣠⠋⠀
+⠐⠀⠞⣱⠋⢰⠁⢿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⠤⢖⣋⡥⢖⣫⠔⠋⠀⠀⠀
+⠈⠠⡀⠹⢤⣈⣙⠚⠶⠤⠤⠤⠴⠶⣒⣒⣚⣩⠭⢵⣒⣻⠭⢖⠏⠁⢀⣀⠀⠀⠀⠀
+⠠⠀⠈⠓⠒⠦⠭⠭⠭⣭⠭⠭⠭⠭⠿⠓⠒⠛⠉⠉⠀⠀⣠⠏⠀⠀⠘⠞⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠓⢤⣀⠀⠀⠀⠀⠀⠀⣀⡤⠞⠁⠀⣰⣆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠘⠿⠀⠀⠀⠀⠀⠈⠉⠙⠒⠒⠛⠉⠁⠀⠀⠀⠉⢳⡞⠉⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+              <div class="ff-info">
+                <div class="ff-head"><span class="t-user">ub57</span><span class="t-punct">@</span><span class="t-host">arch</span></div>
+                <div class="ff-rule">──────────────────────────</div>
+                <dl>
+                  <div><dt>OS</dt><dd>Arch Linux x86_64</dd></div>
+                  <div><dt>Host</dt><dd>Xryn <span class="ff-dim">·</span> xryn.site</dd></div>
+                  <div><dt>Kernel</dt><dd>6.16.8-arch3-1</dd></div>
+                  <div><dt>Uptime</dt><dd id="ffUptime">0 hours, 0 mins</dd></div>
+                  <div><dt>Shell</dt><dd>zsh 5.9</dd></div>
+                  <div><dt>WM</dt><dd>Hyprland <span class="ff-dim">(Wayland)</span></dd></div>
+                  <div><dt>Theme</dt><dd>Catppuccin Mocha</dd></div>
+                  <div><dt>Terminal</dt><dd>kitty 0.42</dd></div>
+                  <div><dt>Packages</dt><dd>1,337 <span class="ff-dim">(pacman)</span></dd></div>
+                  <div><dt>CPU</dt><dd id="ffCpu">—</dd></div>
+                  <div><dt>Memory</dt><dd id="ffMem">—</dd></div>
+                  <div><dt>Display</dt><dd id="ffDisplay">—</dd></div>
+                </dl>
+                <div class="ff-palette" aria-hidden="true">
+                  <i style="--c:#f5e0dc"></i><i style="--c:#cba6f7"></i><i style="--c:#f38ba8"></i><i style="--c:#fab387"></i><i style="--c:#f9e2af"></i><i style="--c:#a6e3a1"></i><i style="--c:#94e2d5"></i><i style="--c:#89b4fa"></i>
+                </div>
+              </div>
+            </div>
+            <div class="term-prompt-line term-prompt-last">
+              <span class="t-user">ub57</span><span class="t-punct">@</span><span class="t-host">arch</span>
+              <span class="t-sep">:</span><span class="t-path">~</span>
+              <span class="t-time" data-clock-short>--:--</span>
+              <span class="t-chev">❯❯</span>
+              <span class="caret" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws1-side">
+          <div class="win win-discord" id="discordCard" data-win tabindex="-1">
+            <div class="card-head">
+              <span class="card-title"><span class="title-mark" style="--c:#89b4fa"></span> discord presence</span>
+              <span class="live-tag" id="liveTag"><i class="live-dot"></i><span id="liveText">connecting…</span></span>
+            </div>
+            <div class="dc-profile">
+              <div class="dc-avatar-wrap">
+                <img id="dcAvatar" class="dc-avatar" src="https://cdn.discordapp.com/avatars/485905924779671573/980f62451854bddfe4f6208fc9a3477d.png?size=128" alt="Xryn's Discord avatar" width="64" height="64" decoding="async" />
+                <span class="dc-ring" id="dcRing" data-status="offline" title="status"></span>
+              </div>
+              <div class="dc-id">
+                <div class="dc-name-row"><span id="dcName">Xryn</span><span class="dc-badge" id="dcBadge" data-status="offline">…</span></div>
+                <div class="dc-handle">@<span id="dcUsername">ub57</span></div>
+              </div>
+            </div>
+            <div class="dc-body" id="dcBody">
+              <div class="dc-empty">
+                <div class="dc-empty-title">waiting on lanyard…</div>
+                <div class="dc-empty-sub">pulling live presence from api.lanyard.rest</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="win win-about" data-win tabindex="-1">
+            <div class="card-head">
+              <span class="card-title"><span class="title-mark" style="--c:#a6e3a1"></span> about.md</span>
+              <span class="card-meta">~/about.md</span>
+            </div>
+            <div class="about-body">
+              <div class="about-line"><span class="ln">1</span><span><span class="md-h"># Vladimir Yaroslav</span> <span class="md-c">— developer &amp; digital creator</span></span></div>
+              <div class="about-line"><span class="ln">2</span><span></span></div>
+              <div class="about-line"><span class="ln">3</span><span>Co-Owner · Head of Development · Head of AI Technologies and Systems @ <a href="https://github.com/soax-labs" target="_blank" rel="noopener">SOAX Labs</a></span></div>
+              <div class="about-line"><span class="ln">4</span><span></span></div>
+              <div class="about-line"><span class="ln">5</span><span>I build tools that sit close to the metal — native <span class="hl-cpp">C++17</span>, <span class="hl-py">Python</span>, and web front ends in <span class="hl-ts">TypeScript &amp; React</span>. No Electron shells, no telemetry.</span></div>
+              <div class="about-tags">
+                <span><i style="--c:#89b4fa"></i>C++17</span>
+                <span><i style="--c:#94e2d5"></i>Win32</span>
+                <span><i style="--c:#f9e2af"></i>Python</span>
+                <span><i style="--c:#89b4fa"></i>TypeScript</span>
+                <span><i style="--c:#94e2d5"></i>React</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- workspace 2 · projects -->
+      <section class="workspace" data-ws="2" aria-label="projects">
+        <div class="win win-projects" data-win tabindex="-1">
+          <div class="card-head">
+            <span class="card-title"><span class="title-mark" style="--c:#cba6f7"></span> yazi — ~/projects</span>
+            <span class="card-meta">4 shipped <span class="dot-sep">·</span> more in the lab</span>
+          </div>
+          <div class="proj-grid">
+            <div class="proj-list" id="projList" role="listbox" aria-label="projects"></div>
+            <div class="proj-detail" id="projDetail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- workspace 3 · links -->
+      <section class="workspace" data-ws="3" aria-label="links">
+        <div class="win win-links" data-win tabindex="-1">
+          <div class="links-head">
+            <div class="links-avatar-wrap">
+              <img id="linksAvatar" src="https://cdn.discordapp.com/avatars/485905924779671573/980f62451854bddfe4f6208fc9a3477d.png?size=128" alt="" width="56" height="56" decoding="async" />
+              <span class="links-dot" id="linksDot" data-status="offline"></span>
+            </div>
+            <div class="links-id">
+              <div class="links-name">Xryn <span class="links-handle">@ub57</span></div>
+              <div class="links-sub" id="linksStatus">connecting to discord…</div>
+            </div>
+            <button class="copy-chip" id="copyDiscord" type="button" title="Copy Discord username">copy ub57</button>
+          </div>
+          <div class="link-list">
+            <a class="link-btn" href="https://discord.com/users/485905924779671573" target="_blank" rel="noopener" style="--accent:#89b4fa">
+              <span class="link-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.516a.074.074 0 0 0-.079.037c-.21.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.65 12.65 0 0 0-.618-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.84 19.84 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/></svg></span>
+              <span class="link-text"><span class="link-title">Discord</span><span class="link-sub">ub57 · 485905924779671573</span></span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-btn" href="https://github.com/vladimiryaroslav" target="_blank" rel="noopener" style="--accent:#cba6f7">
+              <span class="link-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="link-text"><span class="link-title">GitHub</span><span class="link-sub">github.com/vladimiryaroslav</span></span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-btn" href="https://github.com/soax-labs" target="_blank" rel="noopener" style="--accent:#a6e3a1">
+              <span class="link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+              <span class="link-text"><span class="link-title">SOAX Labs</span><span class="link-sub">github.com/soax-labs · Co-Owner</span></span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button class="link-btn link-action" type="button" data-goto="2" style="--accent:#fab387">
+              <span class="link-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <span class="link-text"><span class="link-title">Projects</span><span class="link-sub">Vortex · Home Network Monitor · WebShare · xryn.site</span></span>
+              <span class="link-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="links-foot"><span>ub57@arch</span><span>·</span><span>xryn.site</span><span>·</span><span id="visitCount">session 1</span></div>
+        </div>
+      </section>
+
+      <!-- workspace 4 · terminal -->
+      <section class="workspace" data-ws="4" aria-label="terminal">
+        <div class="win win-shell" data-win tabindex="-1">
+          <div class="card-head">
+            <span class="card-title"><span class="title-mark" style="--c:#a6e3a1"></span> kitty — zsh</span>
+            <span class="card-meta">ub57@arch: ~</span>
+          </div>
+          <div class="shell-out" id="shellOut" aria-live="polite"></div>
+          <form class="shell-line" id="shellForm" autocomplete="off">
+            <span class="sh-prompt" aria-hidden="true"><span class="t-user">ub57</span><span class="t-punct">@</span><span class="t-host">arch</span> <span class="t-path">~</span> <span class="t-chev">❯</span></span>
+            <input id="shellInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="terminal input" />
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="desktop-hint" id="desktopHint" aria-hidden="true">
+      <kbd>Super</kbd>+<kbd>1–4</kbd> workspaces <span>·</span> <kbd>Super</kbd>+<kbd>Space</kbd> rofi <span>·</span> <kbd>Super</kbd>+<kbd>R</kbd> wallpaper <span>·</span> <kbd>Super</kbd>+<kbd>L</kbd> lock
+    </div>
+  </div>
+
+  <!-- ───────────────────────── rofi overlay ───────────────────────── -->
+  <div class="rofi-layer" id="rofiLayer" hidden>
+    <div class="rofi" role="dialog" aria-modal="true" aria-label="rofi">
+      <div class="rofi-top">
+        <span class="rofi-prompt" id="rofiPrompt">Apps</span>
+        <input class="rofi-input" id="rofiInput" type="text" spellcheck="false" autocomplete="off" placeholder="type to filter…" />
+      </div>
+      <div class="rofi-list" id="rofiList" role="listbox"></div>
+      <div class="rofi-foot"><span>↑↓ move</span><span>↵ select</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── shutdown / screen-off ───────────────────────── -->
+  <div class="screen-off" id="screenOff" hidden>
+    <div class="screen-off-inner">
+      <div class="screen-off-title">system halted</div>
+      <div class="screen-off-sub">it's safe to imagine turning off the computer now.</div>
+      <button class="screen-off-btn" id="screenOnBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+        power on
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">xryn.site needs JavaScript for the desktop. Real links: <a href="https://github.com/vladimiryaroslav">GitHub</a> · <a href="https://github.com/soax-labs">SOAX Labs</a> · ub57 on Discord.</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
 </html>
